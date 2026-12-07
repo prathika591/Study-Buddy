@@ -782,8 +782,11 @@ function renderSetup() {
   showOutside(`<div class="auth"><div class="auth-card">
     <div class="auth-brand">${mark("float")}Study Buddy</div>
     <h1>Almost <span class="hl">there</span>.</h1>
-    <p class="lead">The app isn't connected to its backend yet. Open <b>config.js</b>, paste your Supabase project URL and anon key, then upload it again. SETUP.md walks through every step.</p>
-    <div class="empty" style="text-align:left">${configured && !window.supabase ? "<b>The Supabase library didn't load.</b>Check your internet connection and reload.<br><br>" : ""}<b>Still to do</b>Fill in <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in config.js.</div>
+    ${configured
+      ? `<p class="lead">Your settings are fine, but the Supabase library couldn't be downloaded, so the app can't reach its backend.</p>
+    <div class="empty" style="text-align:left"><b>The Supabase library didn't load.</b>Your network may be blocking the download (this happens on some college or office Wi-Fi). Try mobile data or another network, then reload.<br><br><button type="button" class="btn primary" onclick="location.reload()">Reload</button></div>`
+      : `<p class="lead">The app isn't connected to its backend yet. Open <b>config.js</b>, paste your Supabase project URL and anon key, then upload it again. SETUP.md walks through every step.</p>
+    <div class="empty" style="text-align:left"><b>Still to do</b>Fill in <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in config.js.</div>`}
   </div></div>`);
 }
 async function renderShare(id) {
