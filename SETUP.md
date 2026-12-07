@@ -131,3 +131,16 @@ It's safe for these two values to be public. Row Level Security protects the dat
                                             │ OpenRouter backups │
                                             └────────────────────┘
 ```
+
+
+## If the app says "No internet connection" in India
+
+Many Indian networks (Jio, Airtel, ACT and some campus Wi-Fi) block `*.supabase.co`. The Supabase website still opens, but the app can't reach your project. You can fix this for every user with a free Cloudflare Worker that passes requests through:
+
+1. Sign up at **dash.cloudflare.com** (free).
+2. Go to **Workers & Pages → Create → Create Worker**, name it `study-buddy-api`, then click **Deploy**.
+3. Click **Edit code**, replace everything with the contents of `proxy/worker.js`, then click **Deploy** again.
+4. Copy the worker's address. It looks like `https://study-buddy-api.YOUR-NAME.workers.dev`.
+5. In `config.js`, set `supabaseUrl` to that address (keep the same anon key), then commit.
+
+If you use Google sign-in, also add `https://study-buddy-api.YOUR-NAME.workers.dev/auth/v1/callback` to the authorised redirect URIs in Google Cloud.
